@@ -251,6 +251,7 @@ private:
     DashboardState beamngState;
     BeamNGUdpSource beamngSource;
     bool beamngDirty = false;
+    SimFlagMatrix simFlag;
     bool gt7Dirty = false, simhubDirty = false;
     bool firstRun = false, networkChanged = true, gt7TransportReady = false;
     bool wifiConfigured = false;
@@ -1179,6 +1180,8 @@ public:
         if (running) gameStoppedTimerStarted = false;
         else if (!gameStoppedTimerStarted) { gameStoppedTimerStarted = true; gameStoppedTime = now; }
         previousGameRunning = running;
+		simFlag.activeFlag = (selected == TelemetrySource::F1) ? f1Source.currentFlag : 0;
+        simFlag.update(static_cast<const DashboardState &>(*this), running);
     }
 
 	void loop()
