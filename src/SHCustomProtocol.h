@@ -4,6 +4,7 @@
 #include "DashboardWiFiCredentials.h"
 #include <qrcode.h>
 #include "BeamNGUdpSource.h"
+#include "SimFlagMatrix.h"
 
 #ifndef __SHCUSTOMPROTOCOL_H__
 #define __SHCUSTOMPROTOCOL_H__
