@@ -32,12 +32,15 @@ public:
     }
 
     void begin() {
-        if (initialized) return;
-        strip.begin();
-        strip.setBrightness(35);
-        strip.clear();
-        strip.show();
-        initialized = true;
+    if (initialized) return;
+    strip.begin();
+    strip.setBrightness(35);
+    fillBoth(strip.Color(255, 0, 0)); strip.show(); delay(300); // Red test
+    fillBoth(strip.Color(0, 255, 0)); strip.show(); delay(300); // Green test
+    fillBoth(strip.Color(0, 0, 255)); strip.show(); delay(300); // Blue test
+    strip.clear();
+    strip.show();
+    initialized = true;
     }
 
     template <typename StateT>
