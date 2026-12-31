@@ -69,11 +69,11 @@ public:
       cfg.x_max           = 3900;
       cfg.y_min           = 200;
       cfg.y_max           = 3700;
-      cfg.pin_int         = 36;
-      cfg.bus_shared      = true; // Shared HSPI bus
+      cfg.pin_int         = -1;      // poll over SPI instead of relying on IRQ 36
+      cfg.bus_shared      = true;    // shared HSPI bus with ST7796
       cfg.offset_rotation = DASHBOARD_TOUCH_ROTATION_OFFSET;
       cfg.spi_host        = SPI2_HOST;
-      cfg.freq            = 2500000;
+      cfg.freq            = 1000000; // slower, cleaner reads
       cfg.pin_sclk        = 14;
       cfg.pin_mosi        = 13;
       cfg.pin_miso        = 12;
