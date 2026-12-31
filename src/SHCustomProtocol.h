@@ -5,6 +5,9 @@
 #include <qrcode.h>
 #include "BeamNGUdpSource.h"
 #include "SimFlagMatrix.h"
+#if defined(USE_WLED_FLAGS)
+#include "WledFlags.h"
+#endif
 
 #ifndef __SHCUSTOMPROTOCOL_H__
 #define __SHCUSTOMPROTOCOL_H__
@@ -1187,6 +1190,20 @@ public:
         previousGameRunning = running;
 		simFlag.activeFlag = (selected == TelemetrySource::F1) ? f1Source.currentFlag : 0;
         simFlag.update(static_cast<const DashboardState &>(*this), running);
+
+		#if defined(USE_WLED_FLAGS)
+        static uint8_t lastWledFlag = 255;
+        static uint32_t lastWledSend = 0;
+        const uint8_t currentWledFlag = running ? simFlag.activeFlag : 0;
+
+        if (WiFi.status() == WL_CONNECTED &&
+            currentWledFlag != lastWledFlag &&
+            uint32_t(now - lastWledSend) >= 150) {
+            lastWledFlag = currentWledFlag;
+            lastWledSend = now;
+            sendWledFlags(currentWledFlag);
+        }
+#endif
     }
 
 	void loop()
