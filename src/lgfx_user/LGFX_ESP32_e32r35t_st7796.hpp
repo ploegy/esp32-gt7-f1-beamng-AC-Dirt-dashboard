@@ -4,7 +4,7 @@
 #include <LovyanGFX.hpp>
 
 static constexpr uint8_t DASHBOARD_DISPLAY_ROTATION = 1;
-static constexpr uint8_t DASHBOARD_TOUCH_ROTATION_OFFSET = 4;
+static constexpr uint8_t DASHBOARD_TOUCH_ROTATION_OFFSET = 0;
 
 class LGFX : public lgfx::LGFX_Device {
   lgfx::Panel_ST7796  _panel_instance;
