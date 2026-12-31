@@ -56,8 +56,8 @@ public:
     {
       auto cfg = _light_instance.config();
       cfg.pin_bl      = 27;
-      cfg.invert      = true;  // try true first (80% -> bright instead of 20% dim)
-      cfg.freq        = 5000;  // lower PWM freq for the E32R35T backlight circuit
+      cfg.invert      = false; // back to false (active-HIGH on E32R35T)
+      cfg.freq        = 5000;  // keep lower freq instead of 44100
       cfg.pwm_channel = 7;
       _light_instance.config(cfg);
       _panel_instance.setLight(&_light_instance);
