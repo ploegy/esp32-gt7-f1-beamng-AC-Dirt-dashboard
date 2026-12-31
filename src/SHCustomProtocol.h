@@ -13,7 +13,11 @@
 // selezione la configurazione nella cartella lgfx_user
 // #include <LGFX_AUTODETECT.hpp>  // Preparare la classe "LGFX"
 // #include <lgfx_user/LGFX_ESP8266_sample.hpp>
+#if defined(DISPLAY_PANEL_ST7796)
+#include <lgfx_user/LGFX_ESP32_e32r35t_st7796.hpp>
+#else
 #include <lgfx_user/LGFX_ESP32_esp32-2432s028.hpp>
+#endif
 //  dashboard + free deck grafica
 #include <Arduino.h>
 #include <Preferences.h>
