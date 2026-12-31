@@ -15,12 +15,12 @@ jobs:
           python-version: '3.11'
       - name: Install PlatformIO
         run: pip install -U platformio
-      - name: Build ILI9341 & ST7789 Firmware
-        run: pio run -e esp32 -e esp32-st7789
+      - name: Build ILI9341 & ST7796 Firmware
+        run: pio run -e esp32 -e esp32-st7796
       - name: Upload Firmware Binaries
         uses: actions/upload-artifact@v4
         with:
           name: esp32-f1-dash-firmware
           path: |
             .pio/build/esp32/firmware.bin
-            .pio/build/esp32-st7789/firmware.bin
+            .pio/build/esp32-st7796/firmware.bin
