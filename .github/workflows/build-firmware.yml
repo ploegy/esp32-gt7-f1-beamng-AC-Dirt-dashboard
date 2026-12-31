@@ -23,4 +23,6 @@ jobs:
           name: esp32-f1-dash-firmware
           path: |
             .pio/build/esp32/firmware.bin
+            .pio/build/esp32-st7796/bootloader.bin
+            .pio/build/esp32-st7796/partitions.bin
             .pio/build/esp32-st7796/firmware.bin
