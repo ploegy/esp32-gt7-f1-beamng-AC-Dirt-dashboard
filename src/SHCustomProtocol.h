@@ -1540,8 +1540,9 @@ public:
 	}
 
 	void drawWaitingConnectionSwitch(bool pressed)
-	{
-		const int x = 80, y = 24, width = 160, height = 25;
+    {
+		const int width = 160, height = 25;
+		const int x = (SCREEN_WIDTH - width) / 2, y = 24;
 		const uint16_t fill = pressed
 			? tft.color565(18, 74, 104)
 			: tft.color565(13, 15, 18);
@@ -1557,6 +1558,11 @@ public:
 				? "SWITCH TO DIRECT GT7"
 				: "SWITCH TO SIMHUB USB",
 			x + width / 2, y + height / 2, 1);
+	}
+
+	bool waitingConnectionSwitchAtTouch() const
+	{
+		return touchInside((SCREEN_WIDTH - 220) / 2, 12, 220, 48);
 	}
 
 	bool waitingConnectionSwitchAtTouch() const
