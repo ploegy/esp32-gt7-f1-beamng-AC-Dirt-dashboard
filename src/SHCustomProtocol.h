@@ -700,8 +700,12 @@ public:
 
 	// Called when starting the arduino (setup method in main sketch)
 	void setup()
-	{
+{
 		tft.init();
+#if defined(DISPLAY_PANEL_ST7796)
+		pinMode(27, OUTPUT);
+		digitalWrite(27, HIGH);
+#endif
 		simFlag.begin();
 		loadDashboardTheme();
 		prepareThemePreviewData();
