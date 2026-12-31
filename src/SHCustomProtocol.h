@@ -40,6 +40,14 @@ static const int SCREEN_HEIGHT = 240;
 #endif
 static const int X_CENTER = SCREEN_WIDTH / 2;
 static const int Y_CENTER = SCREEN_HEIGHT / 2;
+static const int ROWS = 5;
+static const int COLS = 5;
+static const int CELL_WIDTH = SCREEN_WIDTH / COLS;
+static const int HALF_CELL_WIDTH = CELL_WIDTH / 2;
+static const int CELL_HEIGHT = SCREEN_HEIGHT / ROWS;
+static const int HALF_CELL_HEIGHT = CELL_HEIGHT / 2;
+static const int COL[] = {0, CELL_WIDTH, CELL_WIDTH * 2, CELL_WIDTH * 3, CELL_WIDTH * 4, CELL_WIDTH * 6, CELL_WIDTH * 7};
+static const int ROW[] = {0, CELL_HEIGHT, CELL_HEIGHT * 2, CELL_HEIGHT * 3, CELL_HEIGHT * 4, CELL_HEIGHT * 6, CELL_HEIGHT * 7};
 
 // Explicit 320x240 dashboard grid. The side regions are mirror images and all
 // central elements derive from CENTER_X; no center alignment depends on them.
@@ -1563,12 +1571,6 @@ public:
 	bool waitingConnectionSwitchAtTouch() const
 	{
 		return touchInside((SCREEN_WIDTH - 220) / 2, 12, 220, 48);
-	}
-
-	bool waitingConnectionSwitchAtTouch() const
-	{
-		// Keep the control visually quiet while providing a finger-sized target.
-		return touchInside(50, 12, 220, 48);
 	}
 
 	void switchConnectionFromWaiting()
