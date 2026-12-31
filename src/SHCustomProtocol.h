@@ -31,23 +31,99 @@
 
 static LGFX tft;
 
+#if defined(DISPLAY_PANEL_ST7796)
+static const int SCREEN_WIDTH = 480;
+static const int SCREEN_HEIGHT = 320;
+#else
 static const int SCREEN_WIDTH = 320;
 static const int SCREEN_HEIGHT = 240;
+#endif
 static const int X_CENTER = SCREEN_WIDTH / 2;
 static const int Y_CENTER = SCREEN_HEIGHT / 2;
-static const int ROWS = 5;
-static const int COLS = 5;
-static const int CELL_WIDTH = SCREEN_WIDTH / COLS;
-static const int HALF_CELL_WIDTH = CELL_WIDTH / 2;
-static const int CELL_HEIGHT = SCREEN_HEIGHT / ROWS;
-static const int HALF_CELL_HEIGHT = CELL_HEIGHT / 2;
-static const int COL[] = {0, CELL_WIDTH, CELL_WIDTH * 2, CELL_WIDTH * 3, CELL_WIDTH * 4, CELL_WIDTH * 6, CELL_WIDTH * 7};
-static const int ROW[] = {0, CELL_HEIGHT, CELL_HEIGHT * 2, CELL_HEIGHT * 3, CELL_HEIGHT * 4, CELL_HEIGHT * 6, CELL_HEIGHT * 7};
 
 // Explicit 320x240 dashboard grid. The side regions are mirror images and all
 // central elements derive from CENTER_X; no center alignment depends on them.
 namespace DashboardLayout
 {
+#if defined(DISPLAY_PANEL_ST7796)
+	static constexpr int WIDTH = 480;
+	static constexpr int HEIGHT = 320;
+	static constexpr int CENTER_X = 240;
+	static constexpr int OUTER_MARGIN = 6;
+	static constexpr int SIDE_COLUMN_WIDTH = 150;
+	static constexpr int SIDE_WIDTH = SIDE_COLUMN_WIDTH - OUTER_MARGIN * 2;
+	static constexpr int LEFT_X = OUTER_MARGIN;
+	static constexpr int RIGHT_X = WIDTH - SIDE_COLUMN_WIDTH + OUTER_MARGIN;
+	static constexpr int LEFT_DIVIDER_X = SIDE_COLUMN_WIDTH;
+	static constexpr int RIGHT_DIVIDER_X = WIDTH - SIDE_COLUMN_WIDTH;
+	static constexpr int INNER_PADDING = 2;
+	static constexpr int LEFT_TEXT_X = LEFT_X + INNER_PADDING;
+	static constexpr int RIGHT_TEXT_X = RIGHT_X + INNER_PADDING;
+
+	static constexpr int RPM_BOTTOM = 64;
+	static constexpr int CONTENT_TOP = 67;
+	static constexpr int CONTENT_BOTTOM = 256;
+	static constexpr int BOTTOM_DIVIDER_Y = 257;
+	static constexpr int SIDE_PANEL_Y = CONTENT_TOP;
+	static constexpr int SIDE_PANEL_H = CONTENT_BOTTOM - CONTENT_TOP + 1;
+	static constexpr int LEFT_PANEL_X = 3;
+	static constexpr int RIGHT_PANEL_X = RIGHT_DIVIDER_X + 1;
+	static constexpr int LEFT_PANEL_W = LEFT_DIVIDER_X - LEFT_PANEL_X - 1;
+	static constexpr int RIGHT_PANEL_W = WIDTH - RIGHT_PANEL_X - 3;
+	static constexpr int BOTTOM_PANEL_X = 3;
+	static constexpr int BOTTOM_PANEL_Y = 259;
+	static constexpr int BOTTOM_PANEL_W = WIDTH - 6;
+	static constexpr int BOTTOM_PANEL_H = HEIGHT - BOTTOM_PANEL_Y - 3;
+
+	static constexpr int GEAR_CENTER_X = CENTER_X;
+	static constexpr int GEAR_CENTER_Y = 144;
+	static constexpr int GEAR_RADIUS = 71;
+	static constexpr int GEAR_VALUE_W = 156;
+	static constexpr int GEAR_VALUE_H = 133;
+	static constexpr int GEAR_VALUE_X = GEAR_CENTER_X - GEAR_VALUE_W / 2;
+	static constexpr int GEAR_VALUE_Y = GEAR_CENTER_Y - GEAR_VALUE_H / 2;
+
+	static constexpr int TYRE_W = 104;
+	static constexpr int TYRE_H = 33;
+	static constexpr int TYRE_CORNER_RADIUS = 3;
+	static constexpr int TYRE_X = CENTER_X - TYRE_W / 2;
+	static constexpr int TYRE_Y = 219;
+	static constexpr int PEDAL_BAR_W = 20;
+	static constexpr int PEDAL_BAR_H = TYRE_H + 1;
+	static constexpr int PEDAL_BAR_Y = TYRE_Y;
+	static constexpr int BRAKE_BAR_X = 159;
+	static constexpr int THROTTLE_BAR_X = WIDTH - BRAKE_BAR_X - PEDAL_BAR_W;
+
+	static constexpr int SPEED_LABEL_Y = 69;
+	static constexpr int SPEED_VALUE_Y = 93;
+	static constexpr int SPEED_VALUE_H = 57;
+	static constexpr int SPEED_UNIT_Y = 152;
+	static constexpr int LEFT_SEPARATOR_Y = 168;
+	static constexpr int DELTA_LABEL_Y = 175;
+	static constexpr int DELTA_VALUE_Y = 200;
+	static constexpr int DELTA_VALUE_H = 51;
+
+	static constexpr int LAP_LABEL_Y[3] = {69, 132, 195};
+	static constexpr int LAP_VALUE_Y[3] = {93, 156, 219};
+	static constexpr int LAP_SEPARATOR_Y[2] = {127, 189};
+	static constexpr int LAP_VALUE_H = 32;
+
+	static constexpr int BOTTOM_LABEL_Y = 261;
+	static constexpr int BOTTOM_VALUE_Y = 285;
+	static constexpr int BOTTOM_VALUE_H = 29;
+	static constexpr int BOTTOM_LINE_TOP = 261;
+	static constexpr int BOTTOM_LINE_H = 56;
+	static constexpr int BOTTOM_X[6] = {0, 84, 162, CENTER_X, 308, 393};
+	static constexpr int BOTTOM_W[6] = {84, 78, 78, 68, 86, 87};
+
+	static constexpr int RPM_SEGMENTS = 32;
+	static constexpr int RPM_SEGMENT_PITCH = 15;
+	static constexpr int RPM_SEGMENT_X = 2;
+	static constexpr int RPM_SEGMENT_W = 12;
+	static constexpr int RPM_SEGMENT_THICKNESS = 14;
+	static constexpr int RPM_LABEL_LEFT_X = 12;
+	static constexpr int RPM_LABEL_RIGHT_X = WIDTH - RPM_LABEL_LEFT_X;
+#else
 	static constexpr int WIDTH = 320;
 	static constexpr int HEIGHT = 240;
 	static constexpr int CENTER_X = 160;
@@ -93,9 +169,6 @@ namespace DashboardLayout
 	static constexpr int PEDAL_BAR_W = 13;
 	static constexpr int PEDAL_BAR_H = TYRE_H + 1;
 	static constexpr int PEDAL_BAR_Y = TYRE_Y;
-	// Centre each pedal bar in the free space between the tyre cluster and side panels.
-	// Mirrored placement keeps both bar centres symmetric around screen X=160.
-	// Preserve the previous bar centre while narrowing from 17 to 13 pixels.
 	static constexpr int BRAKE_BAR_X = 106;
 	static constexpr int THROTTLE_BAR_X = WIDTH - BRAKE_BAR_X - PEDAL_BAR_W;
 
@@ -115,11 +188,9 @@ namespace DashboardLayout
 
 	static constexpr int BOTTOM_LABEL_Y = 196;
 	static constexpr int BOTTOM_VALUE_Y = 214;
-	// Keep dynamic clears above the panel's bottom border at y=237.
 	static constexpr int BOTTOM_VALUE_H = 22;
 	static constexpr int BOTTOM_LINE_TOP = 196;
 	static constexpr int BOTTOM_LINE_H = 42;
-	// Three cells per half; BOTTOM_X[3] is the exact dashboard center divider.
 	static constexpr int BOTTOM_X[6] = {0, 56, 108, CENTER_X, 205, 262};
 	static constexpr int BOTTOM_W[6] = {56, 52, 52, 45, 57, 58};
 
@@ -130,6 +201,7 @@ namespace DashboardLayout
 	static constexpr int RPM_SEGMENT_THICKNESS = 10;
 	static constexpr int RPM_LABEL_LEFT_X = 8;
 	static constexpr int RPM_LABEL_RIGHT_X = WIDTH - RPM_LABEL_LEFT_X;
+#endif
 }
 
 // Keep the previous five-column dashboard available for A/B testing.
