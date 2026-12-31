@@ -60,6 +60,9 @@ public:
     }
 
     void begin() {
+    #if defined(USE_WLED_FLAGS)
+        return;
+    #endif
         if (initialized) return;
         strip.begin();
         strip.setBrightness(35);
